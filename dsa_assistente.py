@@ -3,11 +3,20 @@
 # Importa módulo para interagir com o sistema operacional
 import os
 
+# Importa a biblioteca dotenv para carregar variáveis de ambiente de um arquivo .env
+from dotenv import load_dotenv
+
 # Importa a biblioteca Streamlit para criar a interface web interativa
 import streamlit as st
 
 # Importa a classe Groq para se conectar à API da plataforma Groq e acessar o LLM
 from groq import Groq
+
+# Carrega as variáveis de ambiente do arquivo .env
+load_dotenv()
+
+# Obtém a chave de API da Groq a partir das variáveis de ambiente do sistema
+api_key = os.getenv("GROQAPIKEY", default=None)
 
 # Configura a página do Streamlit com título, ícone, layout e estado inicial da sidebar
 st.set_page_config(
@@ -43,6 +52,7 @@ with st.sidebar:
     # Campo para inserir a chave de API da Groq
     groq_api_key = st.text_input(
         "Insira sua API Key Groq", 
+        value=api_key,
         type="password",
         help="Obtenha sua chave em https://console.groq.com/keys"
     )
